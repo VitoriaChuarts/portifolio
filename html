@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vitória Chuarts · Full Stack & Cyber</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#07040d;--ink:#d9cff2;--dim:#7d6ba3;--m:#ff2bd6;--g:#3dff9a;--c:#5ee7ff;--y:#ffd166;--line:#2a1b4d;color-scheme:dark}
+html{background:var(--bg);scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:transparent;color:var(--ink);font:400 14px/1.6 "JetBrains Mono",ui-monospace,Menlo,monospace;overflow-x:hidden}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;background:repeating-linear-gradient(transparent 0 2px,#00000030 3px)}
+#rain{position:fixed;inset:0;z-index:-1;opacity:.3}
+a{color:var(--c)}
+.m{color:var(--m)}.g{color:var(--g)}.c{color:var(--c)}.y{color:var(--y)}.dim{color:var(--dim)}
+.w{max-width:860px;margin:0 auto;padding:28px 18px 40px}
+.top{font-size:12px;color:var(--dim);letter-spacing:.1em;text-transform:uppercase}
+h1{position:relative;margin:14px 0 8px;font-size:clamp(34px,9.5vw,76px);line-height:1;letter-spacing:-.03em;color:#fff;text-shadow:0 0 24px #ff2bd666;overflow-wrap:anywhere}
+h1::before,h1::after{content:attr(data-t);position:absolute;left:0;top:0;width:100%;overflow:hidden}
+h1::before{color:var(--c);clip-path:inset(0 0 55% 0);animation:g1 3.4s infinite steps(1)}
+h1::after{color:var(--m);clip-path:inset(55% 0 0 0);animation:g2 2.7s infinite steps(1)}
+@keyframes g1{0%,88%,100%{transform:none}90%{transform:translateX(-5px)}94%{transform:translateX(4px)}}
+@keyframes g2{0%,80%,100%{transform:none}82%{transform:translateX(5px)}86%{transform:translateX(-4px)}}
+.tag{font-size:clamp(15px,3.6vw,20px);margin:0 0 10px}
+.st{font-size:12px;color:var(--dim);margin-bottom:22px}.st .g{animation:bl 1.6s infinite}
+@keyframes bl{50%{opacity:.35}}
+.term{border:1px solid var(--line);background:#0a0515ee;border-radius:14px;box-shadow:0 0 0 1px #ff2bd620,0 30px 90px -35px var(--m);overflow:hidden}
+.bar{display:flex;gap:7px;align-items:center;padding:10px 14px;background:#150a2b;font-size:12px;color:var(--dim)}
+.bar i{width:10px;height:10px;border-radius:50%;background:#ff5f87}.bar i:nth-child(2){background:var(--y)}.bar i:nth-child(3){background:var(--g)}.bar em{margin-left:6px;font-style:normal}
+#out{padding:14px 16px;height:min(60vh,560px);overflow-y:auto;font-size:13px}
+#out div{margin:0 0 2px;overflow-wrap:anywhere}
+#out .i{padding-left:18px}#out .sp{margin-bottom:14px}
+#out b{font-weight:700}
+.red{background:#2a1b4d;color:#2a1b4d;cursor:pointer;border-radius:3px;padding:0 4px;user-select:none}
+.red:hover{color:var(--g)}.red.on{background:none;color:var(--g);padding:0}
+.row{display:flex;gap:8px;align-items:center;padding:10px 16px;border-top:1px solid var(--line)}
+.row span{white-space:nowrap}
+#in{flex:1;min-width:0;background:transparent;border:0;outline:0;color:var(--g);font:inherit;font-size:16px;caret-color:var(--m)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;padding:0 16px 14px}
+.chips button{font:inherit;font-size:12.5px;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:8px;padding:7px 12px;cursor:pointer}
+.chips button:hover,.chips button:active{border-color:var(--m);color:var(--m);box-shadow:0 0 14px #ff2bd655}
+.foot{margin-top:22px;font-size:12px;color:var(--dim);text-align:center}
+#boot{position:fixed;inset:0;z-index:100;background:var(--bg);padding:max(24px,env(safe-area-inset-top,0px)) 22px max(24px,env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;justify-content:center;transition:opacity .8s}
+#boot.off{opacity:0;pointer-events:none}
+#bl{max-width:560px;width:100%;margin:0 auto}
+#bl div{margin:3px 0;animation:in .3s}
+@keyframes in{from{opacity:0;transform:translateX(-6px)}}
+#go{display:none;max-width:560px;width:100%;margin:26px auto 0}
+#go button{font:inherit;font-weight:700;font-size:16px;color:#fff;background:linear-gradient(100deg,var(--m),#7c3aed);border:0;border-radius:10px;padding:14px 26px;cursor:pointer;box-shadow:0 0 30px #ff2bd677}
+#go a{margin-left:16px;color:var(--dim);font-size:12px;cursor:pointer}
+#al{position:fixed;inset:0;z-index:90;background:#12020c;display:none;flex-direction:column;justify-content:center;padding:max(24px,env(safe-area-inset-top,0px)) 22px max(24px,env(safe-area-inset-bottom,0px));animation:fl .5s steps(2) 5}
+#al.on{display:flex}
+@keyframes fl{50%{background:#3a0420}}
+#al h2{color:#ff3b6b;font-size:clamp(24px,7vw,44px);margin:0 0 14px;text-shadow:0 0 22px #ff3b6b}
+#ai{max-width:560px;width:100%;margin:0 auto}
+#ai div{margin:3px 0;animation:in .3s}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="rain"></canvas>
+<div id="boot"><div id="bl"></div><div id="go"><button id="enter">[ INVADIR ]</button><a id="skip">pular</a></div></div>
+<div id="al"><div id="ai"></div></div>
+<div class="w">
+<div class="top">// dossiê classificado · nível: full stack + cyber</div>
+<h1 id="nm" data-t="▒▒▒▒▒▒▒ ▒▒▒▒▒▒▒">▒▒▒▒▒▒▒ ▒▒▒▒▒▒▒</h1>
+<p class="tag m">Construo sistemas. Depois tento invadi-los.</p>
+<div class="st"><span class="g">● ONLINE</span> · aceitando propostas · disponível para mudança</div>
+<div class="term">
+<div class="bar"><i></i><i></i><i></i><em>vitoria@kali: ~ — bash</em></div>
+<div id="out"></div>
+<div class="chips" id="chips"></div>
+<div class="row"><span><span class="g">vitoria@kali</span>:<span class="c">~</span>$</span><input id="in" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Terminal"></div>
+</div>
+<div class="foot">ps: existe um arquivo oculto neste servidor. boa caça.</div>
+<noscript><p>vitoriachuarts@icloud.com · github.com/VitoriaChuarts</p></noscript>
+</div>
+<script>
+var G="https://github.com/VitoriaChuarts",out=document.getElementById("out"),inp=document.getElementById("in");
+var SEC="se voce decifrou isso, me chame: vitoriachuarts@icloud.com";
+var P=[
+{n:"CTF Backdoor",live:1,d:"Plataforma de CTF própria, em produção: login JWT, flag dinâmica por jogador (HMAC), detector de cola, limite de tentativas, placar ao vivo, desafios em containers e site PT/EN.",t:["Java","Spring Boot","PostgreSQL","Docker","Caddy","Azure","CI"],u:"https://ctfbackdoor.com.br",l:"ctfbackdoor.com.br"},
+{n:"Mini-SIEM",d:"Correlaciona alertas do honeypot, do NIDS e do analisador de phishing em um dashboard próprio.",t:["Java","Spring Boot","PostgreSQL","Docker"],u:G,l:"github.com/VitoriaChuarts"},
+{n:"Detection Engineering Lab",d:"Motor de regras YAML estilo Sigma, mapeamento MITRE ATT&CK, resposta automática e simulador de ataques.",t:["Python","YAML","MITRE ATT&amp;CK"],u:G,l:"github.com/VitoriaChuarts"},
+{n:"Honeypot SSH",d:"Servidor SSH falso feito do zero: captura credenciais de atacantes e gera relatório de top senhas, usuários e IPs. Testado com Hydra.",t:["Python","Paramiko","threading"],u:G,l:"github.com/VitoriaChuarts"},
+{n:"NIDS",d:"Detector de intrusão em nível de pacote: flagra port scan e SYN flood em tempo real.",t:["Python","Scapy","Nmap","hping3"],u:G+"/nids-python",l:"repo nids-python"},
+{n:"Analisador de Phishing",d:"Pontua o risco de URLs e e-mails .eml: typosquatting, idade do domínio, SSL, redirecionamentos e proteção contra SSRF. 54 testes.",t:["Python","API","WHOIS","pytest"],u:G+"/analisador-de-phishing",l:"repo analisador-de-phishing"}
+];
+function L(h,c){var d=document.createElement("div");if(c)d.className=c;d.innerHTML=h;out.appendChild(d);out.scrollTop=out.scrollHeight}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function rot(s){return s.replace(/[a-z]/gi,function(c){var b=c<="Z"?65:97;return String.fromCharCode((c.charCodeAt(0)-b+13)%26+b)})}
+function kv(k,v){L('<span class="dim">'+k+" ".repeat(Math.max(1,12-k.length)).replace(/ /g,"&nbsp;")+'</span>'+v)}
+var C={
+help:function(){L('comandos: <span class="g">whoami projetos stack contato ctf nmap ls cat rot13 sudo som clear</span>');L('<span class="dim">toque nos botões abaixo ou digite.</span>')},
+whoami:function(){kv("nome","<b>Vitória Chuarts</b>");kv("função","full stack developer · detection engineer");kv("formação","Eng. de Software (Uniube) · técnica em redes Cisco");kv("idiomas","PT · ES avançado · EN intermediário");kv("experiência","5+ anos em áreas administrativas");kv("origem",'<span class="red" data-t="Minas Gerais, BR · aberta a mudança imediata">▇▇▇▇▇▇▇▇▇▇ toque para revelar</span>');kv("status",'<span class="g">disponível</span>')},
+projetos:function(){P.forEach(function(p,i){L('<b class="m">['+("0"+(i+1)).slice(-2)+"] "+p.n.toUpperCase()+"</b>"+(p.live?' <span class="g">● no ar</span>':""));L(p.d,"i");L('<span class="dim">stack:</span> '+p.t.join(" · "),"i");L('<a href="'+p.u+'" target="_blank" rel="noopener">→ '+p.l+"</a>","i sp")})},
+stack:function(){kv("back-end","Java · Spring Boot · JWT · PostgreSQL · Python");kv("front-end","HTML · CSS · JavaScript · i18n PT/EN");kv("cyber","Scapy · Paramiko · Wireshark · Nmap · Burp Suite · Hydra · SIEM · MITRE ATT&amp;CK");kv("infra","Docker · Caddy · Azure · Linux · GitHub Actions · pytest")},
+contato:function(){kv("e-mail",'<a href="mailto:vitoriachuarts@icloud.com">vitoriachuarts@icloud.com</a>');kv("linkedin",'<a href="https://www.linkedin.com/in/vit%C3%B3ria-chuarts-687b26191" target="_blank" rel="noopener">vitória-chuarts</a>');kv("github",'<a href="'+G+'" target="_blank" rel="noopener">VitoriaChuarts</a>')},
+ctf:function(){L('<b class="m">CTF BACKDOOR</b> <span class="g">● no ar</span>');L("Minha plataforma de CTF, em produção. Crie uma conta e tente quebrar meus desafios.","i");L('<a href="https://ctfbackdoor.com.br" target="_blank" rel="noopener">→ ctfbackdoor.com.br</a>',"i sp")},
+nmap:function(){L('<span class="dim">$ nmap -sV portfolio.local</span>');L("22/tcp&nbsp;&nbsp;&nbsp;<span class=\"y\">filtrada</span>&nbsp; ssh");L("80/tcp&nbsp;&nbsp;&nbsp;<span class=\"y\">filtrada</span>&nbsp; http → redireciona");L("443/tcp&nbsp;&nbsp;<span class=\"g\">aberta</span>&nbsp;&nbsp;&nbsp; https · você está aqui");L("2222/tcp <span class=\"g\">aberta</span>&nbsp;&nbsp;&nbsp; ssh · <span class=\"m\">isso é um honeypot. eu vi você.</span>")},
+ls:function(a){var h=a.join(" ").indexOf("a")>-1;L('<span class="c">projetos/</span>&nbsp; <span class="c">stack/</span>&nbsp; <span class="c">contato/</span>&nbsp; README.md'+(h?'&nbsp; <span class="m">.segredo</span>':""))},
+cat:function(a){var f=(a[0]||"").toLowerCase();if(f==".segredo"){L('<span class="m">'+esc(rot(SEC))+"</span>");L('<span class="dim">dica: Júlio César usava isso. tente: rot13 &lt;texto&gt;</span>')}else if(f=="readme.md"){L("Portfólio de Vitória Chuarts. Digite <span class=\"g\">projetos</span> para começar.")}else L("cat: "+esc(f||"?")+": arquivo não encontrado")},
+rot13:function(a){var t=a.join(" ");if(!t)L("uso: rot13 &lt;texto&gt;");else L('<span class="g">'+esc(rot(t))+"</span>")},
+sudo:function(){L('<span class="m">vitoria não está no arquivo sudoers. Este incidente será reportado.</span>')},
+som:function(){snd=!snd;initA();L("som: "+(snd?"ligado":"desligado"))},
+clear:function(){out.innerHTML=""}
+};
+function run(raw){var s=raw.trim();L('<span class="g">vitoria@kali</span>:<span class="c">~</span>$ '+esc(s));if(!s)return;var p=s.split(/\s+/),c=p.shift().toLowerCase();if(C[c])C[c](p);else L("bash: "+esc(c)+": comando não encontrado. digite <span class=\"g\">help</span>.");out.scrollTop=out.scrollHeight}
+inp.addEventListener("keydown",function(e){if(e.key=="Enter"){run(inp.value);inp.value=""}});
+out.addEventListener("click",function(e){var r=e.target.closest(".red");if(r){r.textContent=r.dataset.t;r.classList.add("on")}});
+var ch=document.getElementById("chips");["whoami","projetos","stack","ctf","nmap","contato","som","help"].forEach(function(c){var b=document.createElement("button");b.textContent=c;b.onclick=function(){run(c)};ch.appendChild(b)});
+
+function scr(el,t){var i=0,k="█▓▒░01#$%&@",id=setInterval(function(){el.textContent=t.split("").map(function(c,n){return n<i||c==" "?c:k[Math.random()*k.length|0]}).join("");i+=.5;if(i>=t.length){el.textContent=t;el.dataset.t=t;clearInterval(id)}},45)}
+var reduce=matchMedia("(prefers-reduced-motion:reduce)").matches,bl=document.getElementById("bl"),done=0;
+function enter(sk){if(done)return;done=1;initA();var b=document.getElementById("boot");b.classList.add("off");setTimeout(function(){b.remove()},900);if(sk===true||reduce)open2();else intr()}function open2(){var n=document.getElementById("nm");if(reduce){n.textContent=n.dataset.t="VITÓRIA CHUARTS"}else scr(n,"VITÓRIA CHUARTS");L('<span class="dim">conexão estabelecida. bem-vindo(a).</span>');run("whoami");L('<span class="dim">digite</span> <span class="g">help</span> <span class="dim">ou toque nos comandos abaixo.</span>')}
+document.getElementById("enter").onclick=enter;document.getElementById("skip").onclick=function(){enter(true)};
+var BL=["<span class=\"g\">&gt;</span> iniciando conexão segura…","<span class=\"g\">&gt;</span> handshake TLS 1.3 .......... ok","<span class=\"g\">&gt;</span> varrendo identidade…","<span class=\"y\">[ALERTA]</span> dossiê encontrado: <b>V. CHUARTS</b>","<span class=\"g\">&gt;</span> classificação: <span class=\"m\">FULL STACK // CYBER</span>","<span class=\"g\">&gt;</span> acesso: <span class=\"m\">RESTRITO</span>"];
+(function boot(i){if(i<BL.length){var d=document.createElement("div");d.innerHTML=BL[i];bl.appendChild(d);setTimeout(function(){boot(i+1)},reduce?0:480)}else document.getElementById("go").style.display="block"})(0);
+
+var AC=null,snd=1;
+function initA(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state=="suspended")AC.resume()}catch(e){}}
+function beep(f,t){if(!AC||!snd)return;var o=AC.createOscillator(),g=AC.createGain();o.type="square";o.frequency.value=f;g.gain.value=.03;o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+t)}
+function alarm(){beep(440,.18);setTimeout(function(){beep(330,.18)},240);setTimeout(function(){beep(440,.18)},480)}
+function key(){if(!AC||!snd)return;var n=900,b=AC.createBuffer(1,n,AC.sampleRate),d=b.getChannelData(0);for(var i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,4);var s=AC.createBufferSource(),g=AC.createGain();g.gain.value=.3;s.buffer=b;s.connect(g);g.connect(AC.destination);s.start()}
+inp.addEventListener("input",key);
+function intr(){var a=document.getElementById("al"),i=document.getElementById("ai"),d=new Date(),tz="?";try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||"?"}catch(e){}
+var f=["<h2>⚠ INTRUSÃO DETECTADA</h2>","<span class=\"dim\">origem:</span> <span class=\"y\">conexão não autorizada</span>","<span class=\"dim\">horário:</span> "+d.toLocaleString("pt-BR"),"<span class=\"dim\">fuso:</span> "+esc(tz),"<span class=\"dim\">idioma:</span> "+esc(navigator.language||"?"),"<span class=\"dim\">tela:</span> "+screen.width+"×"+screen.height,"<span class=\"g\">…você caiu no meu honeypot. relaxa: aqui só dá para ler.</span>"],k=0;
+a.classList.add("on");alarm();
+(function s(){if(k<f.length){var e=document.createElement("div");e.innerHTML=f[k++];i.appendChild(e);if(k>1)beep(900,.04);setTimeout(s,k==1?800:420)}else setTimeout(function(){a.classList.remove("on");open2()},1500)})()}
+var cv=document.getElementById("rain"),x=cv.getContext("2d"),W,H,dr;
+function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight;dr=[];for(var i=0;i<Math.ceil(W/16);i++)dr.push(Math.random()*H/16|0)}
+rs();addEventListener("resize",rs);
+var K="01アイウエオカキクケコ#$<>/";
+if(!reduce)setInterval(function(){x.fillStyle="rgba(7,4,13,.12)";x.fillRect(0,0,W,H);x.font="14px monospace";dr.forEach(function(y,i){x.fillStyle=Math.random()<.04?"#ff2bd6":"#3dff9a";x.fillText(K[Math.random()*K.length|0],i*16,y*16);dr[i]=y*16>H&&Math.random()>.975?0:y+1})},66);
+</script>
+</body>
+</html>
